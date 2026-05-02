@@ -1,0 +1,20 @@
+14.
+La couche Main ne doit pas contenir de logique metier pour ne pas melanger
+les responsabilites. Son seul role est d'afficher le menu et lire les saisies.
+Par exemple, la verification que le salaire est superieur a 0 appartient au
+service. Si on le fait dans Main, toute modification de cette regle oblige
+a toucher l'interface, ce qui n'est pas son role.
+
+15.
+Le repository stocke et recupere les donnees, sans aucune verification.
+Le service contient les regles metier et valide les donnees avant de les
+envoyer au repository. On ajoute une verification dans le service et non
+dans le repository quand c'est une regle metier, comme verifier qu'un
+matricule n'est pas vide ou que le salaire est positif.
+
+16.
+Si deux employes avaient le meme matricule, la recherche par matricule
+deviendrait incoherente car on ne saurait pas lequel retourner.
+Le service evite ce probleme en appelant rechercherParMatricule() avant
+tout enregistrement. Si le matricule existe deja, il affiche une erreur
+et n'appelle pas le repository, garantissant ainsi l'unicite du matricule.
